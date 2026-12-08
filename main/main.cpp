@@ -299,6 +299,7 @@ static void init_tflite()
     resolver.AddMean();
     resolver.AddFullyConnected();
     resolver.AddSoftmax();
+    resolver.AddMul();
 
     static tflite::MicroInterpreter static_interpreter(model, resolver, tensor_arena, kTensorArenaSize);
     interpreter = &static_interpreter;
