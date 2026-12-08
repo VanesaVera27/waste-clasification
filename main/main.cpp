@@ -38,7 +38,7 @@ static const char *TAG = "TESIS_CAM";
 
 
 // Configuración de Pines
-#define PIR_GPIO   GPIO_NUM_3
+#define PIR_GPIO   GPIO_NUM_12
 #define FLASH_GPIO GPIO_NUM_4
 
 // Pines SPI para SD
