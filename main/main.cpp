@@ -414,6 +414,8 @@ static void detect_and_classify() {
     ESP_LOGI(TAG, "Objeto final: %s (%.2f%%)", label, final_prob * 100.0f);
 
     send_class_by_espnow(winner);
+    vTaskDelay(pdMS_TO_TICKS(150)); // Respiro para que baje el pico de Wi-Fi antes de escribir en la SD
+
     if (fb_to_save) {
         save_fb_to_sd(fb_to_save, label);
         esp_camera_fb_return(fb_to_save);
@@ -455,6 +457,12 @@ extern "C" void app_main(void) {
     ESP_LOGI(TAG, "Sistema listo.");
 
     while (1) {
+        // --- MODO TEMPORAL: Foto automática cada 4 segundos ---
+        ESP_LOGI(TAG, "Capturando foto automática...");
+        detect_and_classify();
+        vTaskDelay(pdMS_TO_TICKS(4000));
+
+        /* --- MODO PIR (descomentar cuando vuelvas a usar el sensor) ---
         if (gpio_get_level(PIR_GPIO) == 1) {
             ESP_LOGI(TAG, "Movimiento detectado");
             detect_and_classify();
@@ -462,5 +470,6 @@ extern "C" void app_main(void) {
         }
 
         vTaskDelay(pdMS_TO_TICKS(100));
+        */
     }
 }
